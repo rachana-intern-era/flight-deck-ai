@@ -1,0 +1,15 @@
+﻿node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env
+!.env.example
+backend/models/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

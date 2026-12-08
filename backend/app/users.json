@@ -1,0 +1,18 @@
+{
+  "_comment": "Demo users for the role switcher. Edit names, titles and access here – no code change needed. Restart the backend after editing. In production this file is replaced by the company login (SSO) and a role mapping. domains: any of Sales, Revenue, Billing. bu_codes: business unit codes (DA, CI, EA, DE, CS) or null for all. geographies: region names or null for all.",
+  "default_user": "ceo",
+  "users": [
+    {"id": "ceo", "name": "Ramesh Iyer", "title": "Chief Executive Officer",
+     "domains": ["Sales", "Revenue", "Billing"], "bu_codes": null, "geographies": null,
+     "description": "Sees everything"},
+    {"id": "cfo", "name": "Anita Desai", "title": "Chief Financial Officer",
+     "domains": ["Revenue", "Billing"], "bu_codes": null, "geographies": null,
+     "description": "Revenue and billing, all business units"},
+    {"id": "bu_head_da", "name": "Vikram Rao", "title": "Head – Data & AI",
+     "domains": ["Sales", "Revenue", "Billing"], "bu_codes": ["DA"], "geographies": null,
+     "description": "All topics, Data & AI business unit only"},
+    {"id": "sales_us", "name": "Laura Bennett", "title": "Sales Director – US",
+     "domains": ["Sales"], "bu_codes": null, "geographies": ["US"],
+     "description": "Sales only, US only"}
+  ]
+}

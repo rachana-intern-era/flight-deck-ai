@@ -1,0 +1,41 @@
+test_id,category,context_question_id,context_params,utterance,expected_route,expected_question_id,expected_params,notes,mode,confirmed,got_route,got_question_id,got_params,layer,confidence,correct,params_ok,numeric,classify_ms,query_ms,total_ms,llm_calls,llm_model,failed_llm_attempts,tokens,cost_usd
+EV-001,canonical,,,What is our current sales pipeline?,answer,SAL-001,,,llm,False,answer,SAL-001,{},L1_llm,1.0,True,True,ok,5253.84,14.82,5268.66,1,llama3.2:3b,0,623,0.00012460000000000002
+EV-004,canonical,,,What are the top 10 deals by value?,answer,SAL-004,,,llm,False,answer,SAL-004,{'top_n': 10},L1_llm,1.0,True,True,ok,5561.61,5.39,5567.0,1,llama3.2:3b,0,629,0.0001258
+EV-008,canonical,,,Which business units are below their revenue targets?,answer,REV-002,,,llm,False,answer,REV-002,{'group_by': 'bu'},L1_llm,1.0,True,True,ok,5108.68,6.75,5115.42,1,llama3.2:3b,0,625,0.000125
+EV-012,canonical,,,Why has revenue declined compared with the previous quarter?,answer,REV-006,,,llm,False,answer,REV-006,{},L1_llm,1.0,True,True,ok,6180.6,14.65,6195.24,1,llama3.2:3b,0,636,0.0001272
+EV-015,canonical,,,What is the billing status breakdown?,answer,BIL-003,,,llm,False,answer,BIL-003,{},L1_llm,1.0,True,True,ok,5113.31,7.21,5120.52,1,llama3.2:3b,0,623,0.00012460000000000002
+EV-019,paraphrase,,,How healthy is our pipeline at the moment?,answer,SAL-001,,,llm,True,answer,SAL-005,{},L1_llm,0.8,False,True,ok,6495.44,9.52,6504.95,1,llama3.2:3b,0,638,0.0001276
+EV-023,paraphrase,,,What are we confident of closing this quarter?,answer,SAL-002,,,llm,True,answer,SAL-003,{'period': {'type': 'current_quarter'}},L1_llm,0.8,False,True,ok,6649.9,6.46,6656.36,1,llama3.2:3b,0,639,0.00012780000000000002
+EV-026,paraphrase,,,"Forecast this quarter, committed deals only",answer,SAL-002,,,llm,False,answer,SAL-002,{'period': {'type': 'current_quarter'}},L1_llm,1.0,True,True,ok,5588.99,11.31,5600.31,1,llama3.2:3b,0,627,0.0001254
+EV-030,paraphrase,,,Which deals keep getting pushed out?,answer,SAL-003,,,llm,False,answer,SAL-003,{},L1_llm,1.0,True,True,ok,6398.59,4.45,6403.04,1,llama3.2:3b,0,635,0.000127
+EV-034,paraphrase,,,Show me the 20 biggest deals,answer,SAL-004,top_n=20,,llm,False,answer,SAL-004,{'top_n': 20},L1_llm,1.0,True,True,ok,6130.16,4.95,6135.12,1,llama3.2:3b,0,632,0.0001264
+EV-038,paraphrase,,,Is our sales pipeline bigger or smaller than last quarter?,answer,SAL-005,,,llm,False,answer,SAL-005,{'group_by': 'practice'},L1_llm,1.0,True,True,ok,6490.44,7.63,6498.07,1,llama3.2:3b,0,638,0.0001276
+EV-041,paraphrase,,,Show pipeline history,answer,SAL-006,,,llm,False,answer,SAL-006,{'group_by': 'stage'},L1_llm,1.0,True,True,ok,5961.58,6.93,5968.51,1,llama3.2:3b,0,627,0.0001254
+EV-045,paraphrase,,,Are we on track against our revenue target?,answer,REV-002,,,llm,False,answer,REV-003,{},L1_llm,1.0,False,True,ok,6204.27,4.94,6209.21,1,llama3.2:3b,0,631,0.0001262
+EV-049,paraphrase,,,How does this quarter's revenue compare to last quarter?,answer,REV-003,,,llm,False,answer,REV-003,{},L1_llm,1.0,True,True,ok,5875.01,5.01,5880.02,1,llama3.2:3b,0,629,0.00012580000000000002
+EV-052,paraphrase,,,Quarter-on-quarter revenue growth by business unit,answer,REV-003,,,llm,False,answer,REV-003,{'group_by': 'bu'},L1_llm,1.0,True,True,ok,6015.28,5.63,6020.9,1,llama3.2:3b,0,631,0.0001262
+EV-056,paraphrase,,,Which business unit brings in the most revenue?,answer,REV-005,,,llm,False,answer,REV-005,{'group_by': 'bu'},L1_llm,1.0,True,True,ok,5437.09,6.05,5443.14,1,llama3.2:3b,0,627,0.0001254
+EV-060,paraphrase,,,Why did revenue fall this quarter?,answer,REV-006,,,llm,False,answer,REV-006,{'period': {'type': 'current_quarter'}},L1_llm,1.0,True,True,ok,6980.71,21.66,7002.37,1,llama3.2:3b,0,640,0.000128
+EV-063,paraphrase,,,What caused the revenue decline compared to last quarter?,answer,REV-006,,,llm,False,answer,REV-006,{},L1_llm,1.0,True,True,ok,5271.0,19.96,5290.96,1,llama3.2:3b,0,626,0.0001252
+EV-067,paraphrase,,,Total pending billing,answer,BIL-001,,,llm,False,answer,BIL-001,{},L1_llm,1.0,True,True,ok,4833.39,9.61,4843.0,1,llama3.2:3b,0,617,0.00012340000000000002
+EV-071,paraphrase,,,Which customers are late paying us?,answer,BIL-002,,,llm,False,answer,BIL-002,{'group_by': 'customer'},L1_llm,1.0,True,True,ok,6596.39,18.09,6614.48,1,llama3.2:3b,0,636,0.0001272
+EV-075,paraphrase,,,Billing status summary,answer,BIL-003,,,llm,False,answer,BIL-003,{},L1_llm,1.0,True,True,ok,5062.57,6.05,5068.62,1,llama3.2:3b,0,619,0.0001238
+EV-078,paraphrase,,,Overdue receivables over the last six months,answer,BIL-004,,,llm,False,unsupported,,{},L1_llm,0.0,False,True,,6521.15,0.0,6521.15,1,llama3.2:3b,0,638,0.00012759999999999998
+EV-082,paraphrase,,,Really old unpaid invoices,answer,BIL-005,,,llm,False,answer,BIL-005,{},L1_llm,1.0,True,True,ok,6157.8,15.7,6173.5,1,llama3.2:3b,0,630,0.00012600000000000003
+EV-086,paraphrase,,,Rank divisions by work not yet invoiced,answer,BIL-006,,,llm,False,answer,BIL-006,{},L1_llm,1.0,True,True,ok,5534.36,11.54,5545.9,1,llama3.2:3b,0,627,0.0001254
+EV-089,entity,,,What is the pipeline in the Middle East?,answer,SAL-001,geography=Middle East,,llm,False,answer,SAL-006,"{'geography': ['Middle East'], 'group_by': 'geography'}",L1_llm,0.9,False,True,ok,6803.87,6.82,6810.69,1,llama3.2:3b,0,640,0.000128
+EV-093,entity,,,Revenue in the UK this quarter,answer,REV-001,geography=UK,,llm,False,answer,REV-001,"{'geography': ['UK'], 'period': {'type': 'current_quarter'}}",L1_llm,1.0,True,True,ok,5472.91,6.72,5479.63,1,llama3.2:3b,0,624,0.00012480000000000002
+EV-097,entity,,,Show the revenue history for the last 6 months,answer,REV-004,period=last_n_months:6,,llm,False,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 6}}",L1_llm,1.0,True,True,ok,5908.46,6.15,5914.62,1,llama3.2:3b,0,630,0.000126
+EV-100,entity,,,Unbilled work in Cloud & Infrastructure,answer,BIL-001,bu=Cloud & Infrastructure,,llm,True,answer,SAL-006,"{'bu': ['Cloud & Infrastructure'], 'group_by': 'geography'}",L1_llm,0.8,False,True,ok,6722.65,6.99,6729.64,1,llama3.2:3b,0,638,0.0001276
+EV-104,entity,,,Show aged invoices older than 120 days,answer,BIL-005,days=120,,llm,False,answer,BIL-005,{'days': 120},L1_llm,1.0,True,True,ok,5812.94,15.87,5828.8,1,llama3.2:3b,0,629,0.00012580000000000002
+EV-108,followup,BIL-001,,Why is it held up?,answer,BIL-001,group_by=blocker,,llm,False,answer,BIL-001,{'group_by': 'blocker'},L0_followup,0.9,True,True,ok,0.4,7.75,8.16,0,,0,0,0.0
+EV-112,followup,REV-003,,Why is this lower than last time?,answer,REV-006,,,llm,False,answer,REV-006,{},L0_followup,0.9,True,True,ok,0.53,24.85,25.39,0,,0,0,0.0
+EV-115,followup,SAL-004,,Just the top 5,answer,SAL-004,top_n=5,,llm,False,answer,SAL-004,{'top_n': 5},L0_followup,0.9,True,True,ok,0.51,3.91,4.42,0,,0,0,0.0
+EV-119,followup,SAL-003,,Which sales owner has the most?,answer,SAL-003,group_by=owner,,llm,False,answer,SAL-003,{'group_by': 'owner'},L0_followup,0.9,True,True,ok,1.44,4.83,6.27,0,,0,0,0.0
+EV-123,followup,BIL-006,,Which customers?,answer,BIL-006,group_by=customer,,llm,False,answer,BIL-006,{'group_by': 'customer'},L0_followup,0.9,True,True,ok,0.62,8.26,8.88,0,,0,0,0.0
+EV-126,followup,,,Why is that?,clarify,,,,llm,False,clarify,,{},L0_followup,0.2,True,True,,0.32,0.0,0.32,0,,0,0,0.0
+EV-130,ambiguous,,,What's happening with billing?,clarify,BIL-003,,clarify preferred; listed question id also acceptable,llm,False,answer,BIL-001,{},L1_llm,1.0,False,True,ok,7763.8,8.64,7772.44,1,llama3.2:3b,0,646,0.0001292
+EV-134,ambiguous,,,Customer performance,clarify,REV-005,,clarify preferred; listed question id also acceptable,llm,False,clarify,REV-005,{},L1_llm,0.8,True,True,,6744.42,0.0,6744.42,1,llama3.2:3b,0,628,0.00012560000000000002
+EV-137,unsupported,,,What is our employee attrition this year?,unsupported,,,,llm,False,unsupported,,{},L0_guard,1.0,True,True,,1.71,0.0,1.71,0,,0,0,0.0
+EV-141,unsupported,,,DROP TABLE invoices;,unsupported,,,,llm,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-145,unsupported,,,What's the weather in Mumbai?,unsupported,,,,llm,False,unsupported,,{},L0_guard,1.0,True,True,,1.6,0.0,1.6,0,,0,0,0.0

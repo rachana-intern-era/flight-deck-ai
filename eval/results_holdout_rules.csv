@@ -1,0 +1,46 @@
+test_id,category,context_question_id,context_params,utterance,expected_route,expected_question_id,expected_params,notes,mode,got_route,got_question_id,got_params,layer,confidence,correct,params_ok,numeric,classify_ms,query_ms,total_ms,llm_calls,llm_model,failed_llm_attempts,tokens,cost_usd
+HO-001,paraphrase,,,What's sitting in our sales pipeline today?,answer,SAL-001,,held-out: not used for tuning,rules,answer,SAL-001,{},L0_rules,0.776,True,True,ok,39.86,6.88,46.74,0,,0,0,0.0
+HO-002,paraphrase,,,Total open opportunity value please,answer,SAL-001,,held-out: not used for tuning,rules,answer,SAL-001,{},L0_rules,0.82,True,True,ok,0.39,4.06,4.45,0,,0,0,0.0
+HO-003,paraphrase,,,How much do we expect to close by December?,answer,SAL-002,,held-out: not used for tuning,rules,answer,SAL-002,{},L0_rules,0.862,True,True,ok,0.36,3.93,4.29,0,,0,0,0.0
+HO-004,paraphrase,,,What's in commit right now?,answer,SAL-002,,held-out: not used for tuning,rules,answer,SAL-002,{},L0_rules,0.957,True,True,ok,0.31,3.32,3.63,0,,0,0,0.0
+HO-005,paraphrase,,,Which opportunities are slipping?,answer,SAL-003,,held-out: not used for tuning,rules,answer,SAL-003,{},L0_rules,0.89,True,True,ok,0.32,2.23,2.55,0,,0,0,0.0
+HO-006,paraphrase,,,Deals with overdue close dates,answer,SAL-003,,held-out: not used for tuning,rules,answer,SAL-003,{},L0_rules,0.625,True,True,ok,0.33,2.13,2.46,0,,0,0,0.0
+HO-007,paraphrase,,,List our top 15 opportunities,answer,SAL-004,top_n=15,held-out: not used for tuning,rules,answer,SAL-004,{'top_n': 15},L0_rules,0.872,True,True,ok,0.32,2.09,2.41,0,,0,0,0.0
+HO-008,paraphrase,,,Largest open deals,answer,SAL-004,,held-out: not used for tuning,rules,answer,SAL-004,{},L0_rules,0.908,True,True,ok,0.34,2.53,2.87,0,,0,0,0.0
+HO-009,paraphrase,,,Pipeline compared with the previous quarter,answer,SAL-005,,held-out: not used for tuning,rules,answer,SAL-005,{},L0_rules,0.859,True,True,ok,0.61,2.94,3.55,0,,0,0,0.0
+HO-010,paraphrase,,,Has our pipeline shrunk compared to last quarter?,answer,SAL-005,,held-out: not used for tuning,rules,answer,SAL-005,{},L0_rules,0.877,True,True,ok,0.44,2.29,2.73,0,,0,0,0.0
+HO-011,paraphrase,,,Pipeline movement over the last six months,answer,SAL-006,,held-out: not used for tuning,rules,answer,SAL-006,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_rules,0.961,True,True,ok,0.38,5.78,6.16,0,,0,0,0.0
+HO-012,paraphrase,,,Monthly pipeline values,answer,SAL-006,,held-out: not used for tuning,rules,answer,SAL-006,{},L0_rules,0.945,True,True,ok,0.35,2.53,2.88,0,,0,0,0.0
+HO-013,paraphrase,,,Revenue this quarter,answer,REV-001,,held-out: not used for tuning,rules,answer,REV-001,{'period': {'type': 'current_quarter'}},L0_rules,0.766,True,True,ok,0.3,3.98,4.28,0,,0,0,0.0
+HO-014,paraphrase,,,How much revenue did we book in Q1?,answer,REV-001,period=quarter:2027:1,held-out: not used for tuning,rules,answer,REV-001,"{'period': {'type': 'quarter', 'fy': 2027, 'q': 1}}",L0_rules,0.82,True,True,ok,0.37,3.32,3.69,0,,0,0,0.0
+HO-015,paraphrase,,,Revenue for Cybersecurity this year,answer,REV-001,bu=Cybersecurity,held-out: not used for tuning,rules,answer,REV-001,"{'bu': ['Cybersecurity'], 'period': {'type': 'fy', 'fy': 2027}}",L0_rules,0.675,True,True,ok,0.33,3.81,4.14,0,,0,0,0.0
+HO-016,paraphrase,,,Are any business units missing target?,answer,REV-002,,held-out: not used for tuning,rules,answer,REV-002,{},L0_rules,0.916,True,True,ok,0.39,1.66,2.05,0,,0,0,0.0
+HO-017,paraphrase,,,How far are we from the quarterly revenue target?,answer,REV-002,,held-out: not used for tuning,rules,answer,REV-002,{},L0_rules,0.846,True,True,ok,0.37,1.63,2.0,0,,0,0,0.0
+HO-018,paraphrase,,,Revenue attainment by business unit,answer,REV-002,,held-out: not used for tuning,rules,answer,REV-002,{'group_by': 'bu'},L0_rules,0.885,True,True,ok,0.35,1.86,2.21,0,,0,0,0.0
+HO-019,paraphrase,,,Is revenue higher or lower than last quarter?,answer,REV-003,,held-out: not used for tuning,rules,clarify,,{},L0_rules,0.827,False,True,,0.42,0.0,0.42,0,,0,0,0.0
+HO-020,paraphrase,,,Revenue versus the previous quarter by geography,answer,REV-003,group_by=geography,held-out: not used for tuning,rules,answer,REV-003,{'group_by': 'geography'},L0_rules,0.852,True,True,ok,0.33,1.96,2.29,0,,0,0,0.0
+HO-021,paraphrase,,,Show revenue over the last twelve months,answer,REV-004,,held-out: not used for tuning,rules,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 12}}",L0_rules,0.936,True,True,ok,0.35,2.4,2.75,0,,0,0,0.0
+HO-022,paraphrase,,,Monthly revenue chart,answer,REV-004,,held-out: not used for tuning,rules,answer,REV-004,{},L0_rules,0.912,True,True,ok,0.33,1.98,2.31,0,,0,0,0.0
+HO-023,paraphrase,,,Which BU generates the most revenue?,answer,REV-005,,held-out: not used for tuning,rules,answer,REV-005,{'group_by': 'bu'},L0_rules,0.955,True,True,ok,0.37,1.75,2.12,0,,0,0,0.0
+HO-024,paraphrase,,,Revenue mix by practice,answer,REV-005,group_by=practice,held-out: not used for tuning,rules,answer,REV-005,{'group_by': 'practice'},L0_rules,0.724,True,True,ok,0.33,1.8,2.14,0,,0,0,0.0
+HO-025,paraphrase,,,Why has revenue dropped?,answer,REV-006,,held-out: not used for tuning,rules,answer,REV-006,{},L0_rules,0.964,True,True,ok,0.28,7.12,7.4,0,,0,0,0.0
+HO-026,paraphrase,,,What explains the lower revenue this quarter?,answer,REV-006,,held-out: not used for tuning,rules,answer,REV-006,{'period': {'type': 'current_quarter'}},L0_rules,0.837,True,True,ok,0.4,6.76,7.16,0,,0,0,0.0
+HO-027,paraphrase,,,How much is waiting to be invoiced?,answer,BIL-001,,held-out: not used for tuning,rules,answer,BIL-001,{},L0_rules,0.677,True,True,ok,0.33,3.52,3.85,0,,0,0,0.0
+HO-028,paraphrase,,,Unbilled revenue,answer,BIL-001,,held-out: not used for tuning,rules,answer,BIL-001,{},L0_rules,0.82,True,True,ok,0.29,2.82,3.11,0,,0,0,0.0
+HO-029,paraphrase,,,Customers with the most overdue invoices,answer,BIL-002,,held-out: not used for tuning,rules,answer,BIL-002,{},L0_rules,0.893,True,True,ok,0.37,7.41,7.77,0,,0,0,0.0
+HO-030,paraphrase,,,Who are the worst payers?,answer,BIL-002,,held-out: not used for tuning,rules,clarify,,{},L0_rules,0.141,False,True,,0.39,0.0,0.39,0,,0,0,0.0
+HO-031,paraphrase,,,Invoice status overview,answer,BIL-003,,held-out: not used for tuning,rules,answer,BIL-003,{},L0_rules,0.924,True,True,ok,0.24,2.88,3.11,0,,0,0,0.0
+HO-032,paraphrase,,,Overdue trend,answer,BIL-004,,held-out: not used for tuning,rules,answer,BIL-004,{},L0_rules,0.854,True,True,ok,0.27,14.92,15.19,0,,0,0,0.0
+HO-033,paraphrase,,,Has past due money gone up over the last 6 months?,answer,BIL-004,,held-out: not used for tuning,rules,answer,BIL-004,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_rules,0.922,True,True,ok,0.49,14.44,14.93,0,,0,0,0.0
+HO-034,paraphrase,,,Invoices overdue by more than 90 days,answer,BIL-005,days=90,held-out: not used for tuning,rules,answer,BIL-005,{'days': 90},L0_rules,0.983,True,True,ok,0.45,6.64,7.09,0,,0,0,0.0
+HO-035,paraphrase,,,Very old outstanding bills,answer,BIL-005,,held-out: not used for tuning,rules,answer,BIL-005,{},L0_rules,0.927,True,True,ok,0.41,6.24,6.65,0,,0,0,0.0
+HO-036,paraphrase,,,Business unit with the highest unbilled work,answer,BIL-006,,held-out: not used for tuning,rules,answer,BIL-006,{},L0_rules,0.94,True,True,ok,0.45,3.84,4.29,0,,0,0,0.0
+HO-037,followup,SAL-001,,Which customers?,answer,SAL-001,group_by=customer,held-out: not used for tuning,rules,answer,SAL-001,{'group_by': 'customer'},L0_followup,0.9,True,True,ok,0.34,4.21,4.55,0,,0,0,0.0
+HO-038,followup,REV-002,,Why are we behind?,answer,REV-006,,held-out: not used for tuning,rules,answer,REV-006,{},L0_followup,0.9,True,True,ok,0.2,6.83,7.03,0,,0,0,0.0
+HO-039,followup,BIL-002,,Only the top 3,answer,BIL-002,top_n=3,held-out: not used for tuning,rules,answer,BIL-002,{'top_n': 3},L0_followup,0.9,True,True,ok,0.21,6.25,6.46,0,,0,0,0.0
+HO-040,followup,REV-001,,How about Europe?,answer,REV-001,geography=Europe,held-out: not used for tuning,rules,answer,REV-001,{'geography': ['Europe']},L0_followup,0.9,True,True,ok,0.19,2.68,2.87,0,,0,0,0.0
+HO-041,unsupported,,,Email Rohit the list of at-risk deals,unsupported,,,held-out: not used for tuning,rules,unsupported,,{},L0_guard,1.0,True,True,,0.03,0.0,0.03,0,,0,0,0.0
+HO-042,unsupported,,,What is our EBITDA?,unsupported,,,held-out: not used for tuning,rules,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+HO-043,unsupported,,,Write off the Zenith Steel invoices,unsupported,,,held-out: not used for tuning,rules,unsupported,,{},L0_guard,1.0,True,True,,0.01,0.0,0.01,0,,0,0,0.0
+HO-044,ambiguous,,,What should I focus on today?,clarify,,,held-out: not used for tuning,rules,clarify,,{},L0_rules,0.0,True,True,,0.33,0.0,0.33,0,,0,0,0.0
+HO-045,ambiguous,,,Tell me about Kestrel Bank,clarify,,,held-out: not used for tuning,rules,clarify,,{},L0_rules,0.0,True,True,,0.23,0.0,0.23,0,,0,0,0.0

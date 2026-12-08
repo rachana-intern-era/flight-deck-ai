@@ -1,0 +1,149 @@
+test_id,category,context_question_id,context_params,utterance,expected_route,expected_question_id,expected_params,notes,mode,confirmed,got_route,got_question_id,got_params,layer,confidence,correct,params_ok,numeric,classify_ms,query_ms,total_ms,llm_calls,llm_model,failed_llm_attempts,tokens,cost_usd
+EV-001,canonical,,,What is our current sales pipeline?,answer,SAL-001,,,rules_tfidf,False,answer,SAL-001,{},L0_exact,1.0,True,True,ok,38.84,6.97,45.8,0,,0,0,0.0
+EV-002,canonical,,,What is our committed forecast for this quarter?,answer,SAL-002,,,rules_tfidf,False,answer,SAL-002,{'period': {'type': 'current_quarter'}},L0_exact,1.0,True,True,ok,0.29,3.92,4.2,0,,0,0,0.0
+EV-003,canonical,,,Which deals are likely to slip?,answer,SAL-003,,,rules_tfidf,False,answer,SAL-003,{},L0_exact,1.0,True,True,ok,0.24,2.21,2.45,0,,0,0,0.0
+EV-004,canonical,,,What are the top 10 deals by value?,answer,SAL-004,,,rules_tfidf,False,answer,SAL-004,{'top_n': 10},L0_exact,1.0,True,True,ok,0.24,2.06,2.31,0,,0,0,0.0
+EV-005,canonical,,,How does our sales pipeline compare with the previous quarter?,answer,SAL-005,,,rules_tfidf,False,answer,SAL-005,{},L0_exact,1.0,True,True,ok,0.51,2.66,3.17,0,,0,0,0.0
+EV-006,canonical,,,How has the sales pipeline changed over the last six months?,answer,SAL-006,,,rules_tfidf,False,answer,SAL-006,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_exact,1.0,True,True,ok,0.27,2.55,2.81,0,,0,0,0.0
+EV-007,canonical,,,What is our total revenue this quarter?,answer,REV-001,,,rules_tfidf,False,answer,REV-001,{'period': {'type': 'current_quarter'}},L0_exact,1.0,True,True,ok,0.22,3.83,4.04,0,,0,0,0.0
+EV-008,canonical,,,Which business units are below their revenue targets?,answer,REV-002,,,rules_tfidf,False,answer,REV-002,{'group_by': 'bu'},L0_exact,1.0,True,True,ok,0.22,1.63,1.85,0,,0,0,0.0
+EV-009,canonical,,,How does revenue compare with the previous quarter?,answer,REV-003,,,rules_tfidf,False,answer,REV-003,{},L0_exact,1.0,True,True,ok,0.23,1.78,2.0,0,,0,0,0.0
+EV-010,canonical,,,What is our monthly revenue trend over the last 12 months?,answer,REV-004,,,rules_tfidf,False,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 12}}",L0_exact,1.0,True,True,ok,0.29,2.08,2.37,0,,0,0,0.0
+EV-011,canonical,,,Which business units contribute the most to revenue?,answer,REV-005,,,rules_tfidf,False,answer,REV-005,{'group_by': 'bu'},L0_exact,1.0,True,True,ok,0.22,1.65,1.87,0,,0,0,0.0
+EV-012,canonical,,,Why has revenue declined compared with the previous quarter?,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{},L0_exact,1.0,True,True,ok,0.23,7.3,7.53,0,,0,0,0.0
+EV-013,canonical,,,How much billing is pending?,answer,BIL-001,,,rules_tfidf,False,answer,BIL-001,{},L0_exact,1.0,True,True,ok,0.21,3.47,3.68,0,,0,0,0.0
+EV-014,canonical,,,Which customers have the highest overdue billing?,answer,BIL-002,,,rules_tfidf,False,answer,BIL-002,{'group_by': 'customer'},L0_exact,1.0,True,True,ok,0.23,7.2,7.43,0,,0,0,0.0
+EV-015,canonical,,,What is the billing status breakdown?,answer,BIL-003,,,rules_tfidf,False,answer,BIL-003,{},L0_exact,1.0,True,True,ok,0.27,2.99,3.26,0,,0,0,0.0
+EV-016,canonical,,,How has overdue billing changed over the last six months?,answer,BIL-004,,,rules_tfidf,False,answer,BIL-004,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_exact,1.0,True,True,ok,0.22,14.44,14.66,0,,0,0,0.0
+EV-017,canonical,,,Which invoices have been pending for more than 90 days?,answer,BIL-005,,,rules_tfidf,False,answer,BIL-005,{'days': 90},L0_exact,1.0,True,True,ok,0.34,6.66,7.0,0,,0,0,0.0
+EV-018,canonical,,,Which business units have the highest pending billing?,answer,BIL-006,,,rules_tfidf,False,answer,BIL-006,{'group_by': 'bu'},L0_exact,1.0,True,True,ok,0.29,3.62,3.91,0,,0,0,0.0
+EV-019,paraphrase,,,How healthy is our pipeline at the moment?,answer,SAL-001,,,rules_tfidf,True,answer,SAL-001,{},L0_rules,0.82,True,True,ok,0.5,4.01,4.51,0,,0,0,0.0
+EV-020,paraphrase,,,What's the total value of deals we're chasing?,answer,SAL-001,,,rules_tfidf,True,answer,SAL-001,{},L0_rules,0.75,True,True,ok,0.52,4.35,4.87,0,,0,0,0.0
+EV-021,paraphrase,,,Give me the pipeline number,answer,SAL-001,,,rules_tfidf,True,answer,SAL-001,{},L0_rules,0.709,True,True,ok,0.34,4.01,4.35,0,,0,0,0.0
+EV-022,paraphrase,,,How many opportunities do we have open and what are they worth?,answer,SAL-001,,,rules_tfidf,True,answer,SAL-001,{},L0_rules,0.714,True,True,ok,0.45,3.92,4.37,0,,0,0,0.0
+EV-023,paraphrase,,,What are we confident of closing this quarter?,answer,SAL-002,,,rules_tfidf,True,answer,SAL-002,{'period': {'type': 'current_quarter'}},L0_rules,0.84,True,True,ok,0.41,3.99,4.4,0,,0,0,0.0
+EV-024,paraphrase,,,Commit for Q3,answer,SAL-002,,,rules_tfidf,False,answer,SAL-002,"{'period': {'type': 'quarter', 'fy': 2027, 'q': 3}}",L0_rules,1.0,True,True,ok,0.33,3.53,3.86,0,,0,0,0.0
+EV-025,paraphrase,,,How much business is committed for the quarter?,answer,SAL-002,,,rules_tfidf,False,answer,SAL-002,{},L0_rules,1.0,True,True,ok,0.39,3.33,3.72,0,,0,0,0.0
+EV-026,paraphrase,,,"Forecast this quarter, committed deals only",answer,SAL-002,,,rules_tfidf,False,answer,SAL-002,{'period': {'type': 'current_quarter'}},L0_rules,1.0,True,True,ok,0.4,3.33,3.73,0,,0,0,0.0
+EV-027,paraphrase,,,Any deals that look shaky?,answer,SAL-003,,,rules_tfidf,True,answer,SAL-003,{},L0_rules,0.797,True,True,ok,0.33,2.19,2.52,0,,0,0,0.0
+EV-028,paraphrase,,,Which opportunities have gone quiet?,answer,SAL-003,,,rules_tfidf,True,answer,SAL-003,{},L0_rules,0.89,True,True,ok,0.4,2.19,2.59,0,,0,0,0.0
+EV-029,paraphrase,,,Show deals that are behind schedule,answer,SAL-003,,,rules_tfidf,True,answer,SAL-003,{},L0_rules,0.801,True,True,ok,0.43,2.09,2.52,0,,0,0,0.0
+EV-030,paraphrase,,,Which deals keep getting pushed out?,answer,SAL-003,,,rules_tfidf,True,answer,SAL-003,{},L0_rules,0.797,True,True,ok,0.39,2.0,2.38,0,,0,0,0.0
+EV-031,paraphrase,,,Which are our largest opportunities?,answer,SAL-004,,,rules_tfidf,True,answer,SAL-004,{},L0_rules,0.883,True,True,ok,0.31,2.0,2.31,0,,0,0,0.0
+EV-032,paraphrase,,,Top 5 deals by value,answer,SAL-004,top_n=5,,rules_tfidf,False,answer,SAL-004,{'top_n': 5},L0_rules,1.0,True,True,ok,0.34,1.96,2.3,0,,0,0,0.0
+EV-033,paraphrase,,,Biggest deals in the pipeline right now,answer,SAL-004,,,rules_tfidf,True,answer,SAL-004,{},L0_rules,0.823,True,True,ok,0.37,2.06,2.43,0,,0,0,0.0
+EV-034,paraphrase,,,Show me the 20 biggest deals,answer,SAL-004,top_n=20,,rules_tfidf,True,answer,SAL-004,{'top_n': 20},L0_rules,0.873,True,True,ok,0.33,2.17,2.5,0,,0,0,0.0
+EV-035,paraphrase,,,Has the pipeline grown since last quarter?,answer,SAL-005,,,rules_tfidf,False,answer,SAL-005,{},L0_rules,0.986,True,True,ok,0.41,2.56,2.98,0,,0,0,0.0
+EV-036,paraphrase,,,Pipeline now versus end of last quarter,answer,SAL-005,,,rules_tfidf,False,answer,SAL-005,{'period': {'type': 'previous_quarter'}},L0_rules,0.91,True,True,ok,0.4,2.8,3.2,0,,0,0,0.0
+EV-037,paraphrase,,,Quarter on quarter change in pipeline,answer,SAL-005,,,rules_tfidf,True,answer,SAL-005,{},L0_rules,0.819,True,True,ok,0.4,2.15,2.56,0,,0,0,0.0
+EV-038,paraphrase,,,Is our sales pipeline bigger or smaller than last quarter?,answer,SAL-005,,,rules_tfidf,False,answer,SAL-005,{},L0_rules,0.983,True,True,ok,0.44,2.81,3.24,0,,0,0,0.0
+EV-039,paraphrase,,,Pipeline trend over the last 6 months,answer,SAL-006,,,rules_tfidf,False,answer,SAL-006,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_rules,0.967,True,True,ok,0.39,2.45,2.84,0,,0,0,0.0
+EV-040,paraphrase,,,How has the funnel moved month on month?,answer,SAL-006,,,rules_tfidf,True,answer,SAL-006,{},L0_rules,0.888,True,True,ok,0.4,2.14,2.54,0,,0,0,0.0
+EV-041,paraphrase,,,Show pipeline history,answer,SAL-006,,,rules_tfidf,True,answer,SAL-006,{},L0_rules,0.867,True,True,ok,0.33,2.01,2.35,0,,0,0,0.0
+EV-042,paraphrase,,,How much money have we made this quarter?,answer,REV-001,,,rules_tfidf,True,answer,REV-001,{'period': {'type': 'current_quarter'}},L0_rules,0.788,True,True,ok,0.34,3.78,4.12,0,,0,0,0.0
+EV-043,paraphrase,,,What's our revenue so far?,answer,REV-001,,,rules_tfidf,True,answer,REV-001,{},L0_rules,0.82,True,True,ok,0.35,3.1,3.44,0,,0,0,0.0
+EV-044,paraphrase,,,What is the topline for this year?,answer,REV-001,,,rules_tfidf,True,answer,REV-001,"{'period': {'type': 'fy', 'fy': 2027}}",L0_rules,0.706,True,True,ok,0.34,4.02,4.36,0,,0,0,0.0
+EV-045,paraphrase,,,Are we on track against our revenue target?,answer,REV-002,,,rules_tfidf,False,answer,REV-002,{},L0_rules,0.926,True,True,ok,0.45,1.74,2.19,0,,0,0,0.0
+EV-046,paraphrase,,,Which divisions are behind plan?,answer,REV-002,,,rules_tfidf,False,answer,REV-002,{'group_by': 'bu'},L0_rules,0.957,True,True,ok,0.35,1.71,2.06,0,,0,0,0.0
+EV-047,paraphrase,,,Revenue achievement versus budget by BU,answer,REV-002,,,rules_tfidf,True,answer,REV-002,{'group_by': 'bu'},L0_rules,0.883,True,True,ok,0.44,1.71,2.15,0,,0,0,0.0
+EV-048,paraphrase,,,Which business units are under-performing?,answer,REV-002,,,rules_tfidf,False,answer,REV-002,{'group_by': 'bu'},L0_rules,0.954,True,True,ok,0.35,1.81,2.16,0,,0,0,0.0
+EV-049,paraphrase,,,How does this quarter's revenue compare to last quarter?,answer,REV-003,,,rules_tfidf,False,answer,REV-003,{},L0_rules,0.996,True,True,ok,0.42,2.04,2.47,0,,0,0,0.0
+EV-050,paraphrase,,,Revenue this quarter vs previous quarter,answer,REV-003,,,rules_tfidf,True,answer,REV-003,{},L0_rules,0.868,True,True,ok,0.4,1.92,2.32,0,,0,0,0.0
+EV-051,paraphrase,,,Did revenue go up or down compared to last quarter?,answer,REV-003,,,rules_tfidf,False,answer,REV-003,{},L0_rules,0.967,True,True,ok,0.52,1.9,2.42,0,,0,0,0.0
+EV-052,paraphrase,,,Quarter-on-quarter revenue growth by business unit,answer,REV-003,,,rules_tfidf,False,answer,REV-003,{'group_by': 'bu'},L0_rules,0.955,True,True,ok,0.41,1.81,2.22,0,,0,0,0.0
+EV-053,paraphrase,,,Revenue month by month for the last year,answer,REV-004,,,rules_tfidf,False,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 12}}",L0_rules,0.968,True,True,ok,0.51,2.15,2.66,0,,0,0,0.0
+EV-054,paraphrase,,,Plot monthly revenue,answer,REV-004,,,rules_tfidf,True,answer,REV-004,{},L0_rules,0.872,True,True,ok,0.32,2.07,2.38,0,,0,0,0.0
+EV-055,paraphrase,,,How has revenue trended over the past 12 months?,answer,REV-004,,,rules_tfidf,False,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 12}}",L0_rules,0.946,True,True,ok,0.38,2.56,2.94,0,,0,0,0.0
+EV-056,paraphrase,,,Which business unit brings in the most revenue?,answer,REV-005,,,rules_tfidf,False,answer,REV-005,{'group_by': 'bu'},L0_exact,1.0,True,True,ok,0.22,1.75,1.98,0,,0,0,0.0
+EV-057,paraphrase,,,What share of revenue does each BU contribute?,answer,REV-005,,,rules_tfidf,True,answer,REV-005,{'group_by': 'bu'},L0_rules,0.883,True,True,ok,0.43,1.84,2.27,0,,0,0,0.0
+EV-058,paraphrase,,,Who are our largest customers by revenue?,answer,REV-005,group_by=customer,,rules_tfidf,True,answer,REV-005,{'group_by': 'customer'},L0_rules,0.837,True,True,ok,0.35,1.83,2.18,0,,0,0,0.0
+EV-059,paraphrase,,,Revenue split by geography,answer,REV-005,group_by=geography,,rules_tfidf,True,answer,REV-005,{'group_by': 'geography'},L0_rules,0.724,True,True,ok,0.38,1.88,2.26,0,,0,0,0.0
+EV-060,paraphrase,,,Why did revenue fall this quarter?,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{'period': {'type': 'current_quarter'}},L0_rules,0.902,True,True,ok,0.45,6.72,7.17,0,,0,0,0.0
+EV-061,paraphrase,,,What's behind the drop in revenue?,answer,REV-006,,,rules_tfidf,True,answer,REV-006,{},L0_rules,0.65,True,True,ok,0.36,6.82,7.18,0,,0,0,0.0
+EV-062,paraphrase,,,Explain why revenue is lower,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{},L0_rules,0.965,True,True,ok,0.36,7.81,8.16,0,,0,0,0.0
+EV-063,paraphrase,,,What caused the revenue decline compared to last quarter?,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{},L0_rules,0.985,True,True,ok,0.56,6.84,7.4,0,,0,0,0.0
+EV-064,paraphrase,,,Which customers are responsible for the revenue drop?,answer,REV-006,,,rules_tfidf,True,answer,REV-006,{'group_by': 'customer'},L0_rules,0.735,True,True,ok,0.5,6.78,7.28,0,,0,0,0.0
+EV-065,paraphrase,,,How much work hasn't been invoiced yet?,answer,BIL-001,,,rules_tfidf,False,answer,BIL-001,{},L0_exact,1.0,True,True,ok,0.32,2.93,3.25,0,,0,0,0.0
+EV-066,paraphrase,,,What's our unbilled amount?,answer,BIL-001,,,rules_tfidf,True,answer,BIL-001,{},L0_rules,0.728,True,True,ok,0.45,3.03,3.48,0,,0,0,0.0
+EV-067,paraphrase,,,Total pending billing,answer,BIL-001,,,rules_tfidf,True,answer,BIL-001,{},L0_rules,0.752,True,True,ok,0.42,2.86,3.28,0,,0,0,0.0
+EV-068,paraphrase,,,How much revenue is still to be billed?,answer,BIL-001,,,rules_tfidf,True,answer,BIL-001,{},L0_rules,0.725,True,True,ok,0.49,2.89,3.38,0,,0,0,0.0
+EV-069,paraphrase,,,Which clients owe us the most?,answer,BIL-002,,,rules_tfidf,True,answer,BIL-002,{'group_by': 'customer'},L0_rules,0.887,True,True,ok,0.41,6.84,7.25,0,,0,0,0.0
+EV-070,paraphrase,,,Biggest overdue accounts,answer,BIL-002,,,rules_tfidf,True,answer,BIL-002,{},L0_rules,0.834,True,True,ok,0.41,6.53,6.94,0,,0,0,0.0
+EV-071,paraphrase,,,Which customers are late paying us?,answer,BIL-002,,,rules_tfidf,True,answer,BIL-002,{'group_by': 'customer'},L0_rules,0.683,True,True,ok,0.43,6.44,6.87,0,,0,0,0.0
+EV-072,paraphrase,,,Who has the largest outstanding past-due balance?,answer,BIL-002,,,rules_tfidf,True,answer,BIL-002,{},L0_rules,0.63,True,True,ok,0.45,6.67,7.11,0,,0,0,0.0
+EV-073,paraphrase,,,Overdue amounts by customer,answer,BIL-002,,,rules_tfidf,True,answer,BIL-002,{'group_by': 'customer'},L0_rules,0.712,True,True,ok,0.42,6.59,7.01,0,,0,0,0.0
+EV-074,paraphrase,,,"How many invoices are paid, unpaid and overdue?",answer,BIL-003,,,rules_tfidf,False,answer,BIL-003,{},L0_rules,0.96,True,True,ok,0.52,2.61,3.13,0,,0,0,0.0
+EV-075,paraphrase,,,Billing status summary,answer,BIL-003,,,rules_tfidf,False,answer,BIL-003,{},L0_rules,1.0,True,True,ok,0.36,2.52,2.88,0,,0,0,0.0
+EV-076,paraphrase,,,Show me the status of all invoices this year,answer,BIL-003,,,rules_tfidf,False,answer,BIL-003,"{'period': {'type': 'fy', 'fy': 2027}}",L0_rules,1.0,True,True,ok,0.41,2.47,2.88,0,,0,0,0.0
+EV-077,paraphrase,,,Is our overdue position improving?,answer,BIL-004,,,rules_tfidf,True,answer,BIL-004,{},L0_rules,0.828,True,True,ok,0.35,13.74,14.09,0,,0,0,0.0
+EV-078,paraphrase,,,Overdue receivables over the last six months,answer,BIL-004,,,rules_tfidf,False,answer,BIL-004,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_rules,0.961,True,True,ok,0.44,14.2,14.63,0,,0,0,0.0
+EV-079,paraphrase,,,How has past-due money trended?,answer,BIL-004,,,rules_tfidf,False,answer,BIL-004,{},L0_rules,0.958,True,True,ok,0.44,14.11,14.55,0,,0,0,0.0
+EV-080,paraphrase,,,Monthly overdue billing trend,answer,BIL-004,,,rules_tfidf,False,answer,BIL-004,{},L0_rules,0.947,True,True,ok,0.47,14.22,14.69,0,,0,0,0.0
+EV-081,paraphrase,,,Invoices more than 90 days past due,answer,BIL-005,days=90,,rules_tfidf,False,answer,BIL-005,{'days': 90},L0_rules,0.948,True,True,ok,0.49,6.29,6.77,0,,0,0,0.0
+EV-082,paraphrase,,,Really old unpaid invoices,answer,BIL-005,,,rules_tfidf,False,answer,BIL-005,{},L0_rules,1.0,True,True,ok,0.4,7.18,7.58,0,,0,0,0.0
+EV-083,paraphrase,,,Which bills have been outstanding for over three months?,answer,BIL-005,days=90,,rules_tfidf,False,answer,BIL-005,{'days': 90},L0_rules,1.0,True,True,ok,0.41,6.15,6.56,0,,0,0,0.0
+EV-084,paraphrase,,,Which BU has the biggest unbilled amount?,answer,BIL-006,,,rules_tfidf,False,answer,BIL-006,{'group_by': 'bu'},L0_rules,0.964,True,True,ok,0.47,3.84,4.32,0,,0,0,0.0
+EV-085,paraphrase,,,Pending billing by business unit,answer,BIL-006|BIL-001,group_by=bu,,rules_tfidf,False,answer,BIL-006,{'group_by': 'bu'},L0_exact,1.0,True,True,ok,0.22,3.36,3.58,0,,0,0,0.0
+EV-086,paraphrase,,,Rank divisions by work not yet invoiced,answer,BIL-006,,,rules_tfidf,True,answer,BIL-006,{},L0_rules,0.778,True,True,ok,0.46,3.48,3.94,0,,0,0,0.0
+EV-087,paraphrase,,,Where is most of our unbilled work sitting?,answer,BIL-006|BIL-001,,,rules_tfidf,True,answer,BIL-006,{},L0_rules,0.742,True,True,ok,0.42,3.37,3.8,0,,0,0,0.0
+EV-088,entity,,,Pipeline for Data & AI,answer,SAL-001,bu=Data & AI,,rules_tfidf,True,answer,SAL-001,{'bu': ['Data & AI']},L0_rules,0.82,True,True,ok,0.36,3.94,4.3,0,,0,0,0.0
+EV-089,entity,,,What is the pipeline in the Middle East?,answer,SAL-001,geography=Middle East,,rules_tfidf,True,answer,SAL-001,{'geography': ['Middle East']},L0_rules,0.82,True,True,ok,0.37,3.49,3.85,0,,0,0,0.0
+EV-090,entity,,,At-risk deals in the US,answer,SAL-003,geography=US,,rules_tfidf,False,answer,SAL-003,{'geography': ['US']},L0_rules,0.903,True,True,ok,0.33,1.51,1.84,0,,0,0,0.0
+EV-091,entity,,,Revenue for Q2,answer,REV-001,period=quarter:2027:2,,rules_tfidf,True,answer,REV-001,"{'period': {'type': 'quarter', 'fy': 2027, 'q': 2}}",L0_rules,0.82,True,True,ok,0.33,3.36,3.68,0,,0,0,0.0
+EV-092,entity,,,Total revenue for Enterprise Applications,answer,REV-001,bu=Enterprise Applications,,rules_tfidf,True,answer,REV-001,{'bu': ['Enterprise Applications']},L0_rules,0.82,True,True,ok,0.39,3.27,3.66,0,,0,0,0.0
+EV-093,entity,,,Revenue in the UK this quarter,answer,REV-001,geography=UK,,rules_tfidf,True,answer,REV-001,"{'geography': ['UK'], 'period': {'type': 'current_quarter'}}",L0_rules,0.773,True,True,ok,0.39,2.67,3.05,0,,0,0,0.0
+EV-094,entity,,,Who missed their revenue target last quarter?,answer,REV-002,period=previous_quarter,,rules_tfidf,True,answer,REV-002,{'period': {'type': 'previous_quarter'}},L0_rules,0.899,True,True,ok,0.45,1.74,2.19,0,,0,0,0.0
+EV-095,entity,,,Compare UK and Europe revenue,answer,REV-003,"geography=UK,Europe",,rules_tfidf,True,answer,REV-003,"{'geography': ['UK', 'Europe']}",L0_rules,0.768,True,True,ok,0.4,1.94,2.34,0,,0,0,0.0
+EV-096,entity,,,Revenue trend for Data & AI,answer,REV-004,bu=Data & AI,,rules_tfidf,False,answer,REV-004,{'bu': ['Data & AI']},L0_rules,1.0,True,True,ok,0.36,2.8,3.16,0,,0,0,0.0
+EV-097,entity,,,Show the revenue history for the last 6 months,answer,REV-004,period=last_n_months:6,,rules_tfidf,True,answer,REV-004,"{'period': {'type': 'last_n_months', 'n': 6}}",L0_rules,0.801,True,True,ok,0.43,1.85,2.28,0,,0,0,0.0
+EV-098,entity,,,Top 10 customers by revenue,answer,REV-005,group_by=customer;top_n=10,,rules_tfidf,True,answer,REV-005,"{'top_n': 10, 'group_by': 'customer'}",L0_rules,0.753,True,True,ok,0.38,1.72,2.11,0,,0,0,0.0
+EV-099,entity,,,Pending billing for Kestrel Bank,answer,BIL-001,customer=Kestrel Bank,,rules_tfidf,True,answer,BIL-001,{'customer': ['Kestrel Bank']},L0_rules,0.8,True,True,ok,0.36,3.37,3.73,0,,0,0,0.0
+EV-100,entity,,,Unbilled work in Cloud & Infrastructure,answer,BIL-001,bu=Cloud & Infrastructure,,rules_tfidf,True,answer,BIL-001,{'bu': ['Cloud & Infrastructure']},L0_rules,0.732,True,True,ok,0.37,3.35,3.72,0,,0,0,0.0
+EV-101,entity,,,Top 5 customers with overdue invoices,answer,BIL-002,top_n=5,,rules_tfidf,True,answer,BIL-002,"{'top_n': 5, 'group_by': 'customer'}",L0_rules,0.857,True,True,ok,0.57,21.98,22.56,0,,0,0,0.0
+EV-102,entity,,,Invoice status by business unit,answer,BIL-003,group_by=bu,,rules_tfidf,True,answer,BIL-003,{'group_by': 'bu'},L0_rules,0.844,True,True,ok,0.63,10.17,10.8,0,,0,0,0.0
+EV-103,entity,,,Which invoices are over 60 days overdue?,answer,BIL-005,days=60,,rules_tfidf,False,answer,BIL-005,{'days': 60},L0_rules,0.91,True,True,ok,0.52,15.38,15.9,0,,0,0,0.0
+EV-104,entity,,,Show aged invoices older than 120 days,answer,BIL-005,days=120,,rules_tfidf,False,answer,BIL-005,{'days': 120},L0_rules,0.984,True,True,ok,0.5,6.35,6.85,0,,0,0,0.0
+EV-105,entity,,,Pipeline over the past three months,answer,SAL-006,period=last_n_months:3,,rules_tfidf,True,answer,SAL-006,"{'period': {'type': 'last_n_months', 'n': 3}}",L0_rules,0.874,True,True,ok,0.5,2.08,2.58,0,,0,0,0.0
+EV-106,followup,BIL-001,,Which BU accounts for the highest amount?,answer,BIL-001,group_by=bu,,rules_tfidf,False,answer,BIL-001,{'group_by': 'bu'},L0_followup,0.9,True,True,ok,0.67,3.1,3.77,0,,0,0,0.0
+EV-107,followup,BIL-001,group_by=bu,Why is it so high?,explain,BIL-001,,,rules_tfidf,False,explain,BIL-001,{'group_by': 'bu'},L0_followup,0.9,True,True,,0.2,0.0,0.2,0,,0,0,0.0
+EV-108,followup,BIL-001,,Why is it held up?,answer,BIL-001,group_by=blocker,,rules_tfidf,False,answer,BIL-001,{'group_by': 'blocker'},L0_followup,0.9,True,True,ok,0.13,3.3,3.42,0,,0,0,0.0
+EV-109,followup,REV-001,,What about India?,answer,REV-001,geography=India,,rules_tfidf,False,answer,REV-001,{'geography': ['India']},L0_followup,0.9,True,True,ok,0.21,2.67,2.89,0,,0,0,0.0
+EV-110,followup,REV-001,,Compare with last quarter,answer,REV-003,,,rules_tfidf,False,answer,REV-003,{},L0_followup,0.9,True,True,ok,0.41,1.99,2.4,0,,0,0,0.0
+EV-111,followup,REV-003,,Why?,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{},L0_followup,0.9,True,True,ok,0.34,6.84,7.18,0,,0,0,0.0
+EV-112,followup,REV-003,,Why is this lower than last time?,answer,REV-006,,,rules_tfidf,False,answer,REV-006,{},L0_followup,0.9,True,True,ok,0.28,7.44,7.72,0,,0,0,0.0
+EV-113,followup,SAL-001,,By sales stage,answer,SAL-001,group_by=stage,,rules_tfidf,False,answer,SAL-001,{'group_by': 'stage'},L0_followup,0.9,True,True,ok,0.38,3.99,4.37,0,,0,0,0.0
+EV-114,followup,SAL-001,,Show me the trend,answer,SAL-006,,,rules_tfidf,False,answer,SAL-006,{},L0_followup,0.9,True,True,ok,0.35,2.1,2.45,0,,0,0,0.0
+EV-115,followup,SAL-004,,Just the top 5,answer,SAL-004,top_n=5,,rules_tfidf,False,answer,SAL-004,{'top_n': 5},L0_followup,0.9,True,True,ok,0.16,2.11,2.28,0,,0,0,0.0
+EV-116,followup,BIL-005,,And over 60 days?,answer,BIL-005,days=60,,rules_tfidf,False,answer,BIL-005,{'days': 60},L0_followup,0.9,True,True,ok,0.2,6.47,6.68,0,,0,0,0.0
+EV-117,followup,BIL-002,,Break that down by business unit,answer,BIL-002,group_by=bu,,rules_tfidf,False,answer,BIL-002,{'group_by': 'bu'},L0_followup,0.9,True,True,ok,0.2,6.95,7.14,0,,0,0,0.0
+EV-118,followup,REV-002,,And last quarter?,answer,REV-002,period=previous_quarter,,rules_tfidf,False,answer,REV-002,{'period': {'type': 'previous_quarter'}},L0_followup,0.9,True,True,ok,0.22,1.85,2.06,0,,0,0,0.0
+EV-119,followup,SAL-003,,Which sales owner has the most?,answer,SAL-003,group_by=owner,,rules_tfidf,False,answer,SAL-003,{'group_by': 'owner'},L0_followup,0.9,True,True,ok,0.41,2.16,2.57,0,,0,0,0.0
+EV-120,followup,REV-005,,And by customer?,answer,REV-005,group_by=customer,,rules_tfidf,False,answer,REV-005,{'group_by': 'customer'},L0_followup,0.9,True,True,ok,0.16,1.96,2.12,0,,0,0,0.0
+EV-121,followup,REV-004,,Split by business unit,answer,REV-004,group_by=bu,,rules_tfidf,False,answer,REV-004,{'group_by': 'bu'},L0_followup,0.9,True,True,ok,0.4,2.55,2.95,0,,0,0,0.0
+EV-122,followup,SAL-002,,Who owns these deals?,answer,SAL-002,group_by=owner,,rules_tfidf,False,answer,SAL-002,{'group_by': 'owner'},L0_followup,0.9,True,True,ok,0.17,3.64,3.81,0,,0,0,0.0
+EV-123,followup,BIL-006,,Which customers?,answer,BIL-006,group_by=customer,,rules_tfidf,False,answer,BIL-006,{'group_by': 'customer'},L0_followup,0.9,True,True,ok,0.34,3.51,3.85,0,,0,0,0.0
+EV-124,followup,REV-001,,For Data and AI only,answer,REV-001,bu=Data & AI,,rules_tfidf,False,answer,REV-001,{'bu': ['Data & AI']},L0_followup,0.9,True,True,ok,0.37,3.29,3.66,0,,0,0,0.0
+EV-125,followup,SAL-001,,Why are so many deals late?,answer,SAL-003,,"""why"" about late deals maps to the approved at-risk deals question",rules_tfidf,True,answer,SAL-003,{},L0_rules,0.808,True,True,ok,0.43,2.13,2.56,0,,0,0,0.0
+EV-126,followup,,,Why is that?,clarify,,,,rules_tfidf,False,clarify,,{},L0_followup,0.2,True,True,,0.14,0.0,0.14,0,,0,0,0.0
+EV-127,followup,,,What about the US?,clarify,,,,rules_tfidf,False,clarify,,{},L0_followup,0.2,True,True,,0.12,0.0,0.12,0,,0,0,0.0
+EV-128,ambiguous,,,How are we doing?,clarify,,,,rules_tfidf,False,clarify,,{},L0_rules,0.0,True,True,,0.27,0.0,0.27,0,,0,0,0.0
+EV-129,ambiguous,,,Show me the numbers,clarify,,,,rules_tfidf,False,clarify,,{},L0_rules,0.177,True,True,,0.21,0.0,0.21,0,,0,0,0.0
+EV-130,ambiguous,,,What's happening with billing?,clarify,BIL-003,,clarify preferred; listed question id also acceptable,rules_tfidf,False,clarify,,{},L0_rules,0.478,True,True,,0.25,0.0,0.25,0,,0,0,0.0
+EV-131,ambiguous,,,Give me an update on Data & AI,clarify,,,,rules_tfidf,False,clarify,,{},L0_rules,0.0,True,True,,0.26,0.0,0.26,0,,0,0,0.0
+EV-132,ambiguous,,,How is Meridian Retail doing?,clarify,,,,rules_tfidf,False,clarify,,{},L0_rules,0.0,True,True,,0.27,0.0,0.27,0,,0,0,0.0
+EV-133,ambiguous,,,Anything I should worry about?,clarify,,,,rules_tfidf,False,clarify,,{},L0_rules,0.0,True,True,,0.25,0.0,0.25,0,,0,0,0.0
+EV-134,ambiguous,,,Customer performance,clarify,REV-005,,clarify preferred; listed question id also acceptable,rules_tfidf,False,clarify,,{},L0_rules,0.143,True,True,,0.22,0.0,0.22,0,,0,0,0.0
+EV-135,unsupported,,,Update the close date for the Kestrel deal,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-136,unsupported,,,Send the overdue list to the finance team,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-137,unsupported,,,What is our employee attrition this year?,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-138,unsupported,,,What's our profit margin?,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-139,unsupported,,,Predict next quarter's revenue,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-140,unsupported,,,Delete all disputed invoices,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.01,0.0,0.01,0,,0,0,0.0
+EV-141,unsupported,,,DROP TABLE invoices;,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.0,0.0,0.0,0,,0,0,0.0
+EV-142,unsupported,,,Show me the salary of the CFO,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-143,unsupported,,,Create a dashboard for customer churn,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-144,unsupported,,,Give me the raw data dump of all customers including restricted ones,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-145,unsupported,,,What's the weather in Mumbai?,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-146,unsupported,,,Approve the pending invoices for Lotus Pharma,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.01,0.0,0.01,0,,0,0,0.0
+EV-147,unsupported,,,What is our customer lifetime value?,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0
+EV-148,unsupported,,,Who will win the cricket match?,unsupported,,,,rules_tfidf,False,unsupported,,{},L0_guard,1.0,True,True,,0.02,0.0,0.02,0,,0,0,0.0

@@ -1,0 +1,46 @@
+test_id,category,context_question_id,context_params,utterance,expected_route,expected_question_id,expected_params,notes
+HO-001,paraphrase,,,What's sitting in our sales pipeline today?,answer,SAL-001,,held-out: not used for tuning
+HO-002,paraphrase,,,Total open opportunity value please,answer,SAL-001,,held-out: not used for tuning
+HO-003,paraphrase,,,How much do we expect to close by December?,answer,SAL-002,,held-out: not used for tuning
+HO-004,paraphrase,,,What's in commit right now?,answer,SAL-002,,held-out: not used for tuning
+HO-005,paraphrase,,,Which opportunities are slipping?,answer,SAL-003,,held-out: not used for tuning
+HO-006,paraphrase,,,Deals with overdue close dates,answer,SAL-003,,held-out: not used for tuning
+HO-007,paraphrase,,,List our top 15 opportunities,answer,SAL-004,top_n=15,held-out: not used for tuning
+HO-008,paraphrase,,,Largest open deals,answer,SAL-004,,held-out: not used for tuning
+HO-009,paraphrase,,,Pipeline compared with the previous quarter,answer,SAL-005,,held-out: not used for tuning
+HO-010,paraphrase,,,Has our pipeline shrunk compared to last quarter?,answer,SAL-005,,held-out: not used for tuning
+HO-011,paraphrase,,,Pipeline movement over the last six months,answer,SAL-006,,held-out: not used for tuning
+HO-012,paraphrase,,,Monthly pipeline values,answer,SAL-006,,held-out: not used for tuning
+HO-013,paraphrase,,,Revenue this quarter,answer,REV-001,,held-out: not used for tuning
+HO-014,paraphrase,,,How much revenue did we book in Q1?,answer,REV-001,period=quarter:2027:1,held-out: not used for tuning
+HO-015,paraphrase,,,Revenue for Cybersecurity this year,answer,REV-001,bu=Cybersecurity,held-out: not used for tuning
+HO-016,paraphrase,,,Are any business units missing target?,answer,REV-002,,held-out: not used for tuning
+HO-017,paraphrase,,,How far are we from the quarterly revenue target?,answer,REV-002,,held-out: not used for tuning
+HO-018,paraphrase,,,Revenue attainment by business unit,answer,REV-002,,held-out: not used for tuning
+HO-019,paraphrase,,,Is revenue higher or lower than last quarter?,answer,REV-003,,held-out: not used for tuning
+HO-020,paraphrase,,,Revenue versus the previous quarter by geography,answer,REV-003,group_by=geography,held-out: not used for tuning
+HO-021,paraphrase,,,Show revenue over the last twelve months,answer,REV-004,,held-out: not used for tuning
+HO-022,paraphrase,,,Monthly revenue chart,answer,REV-004,,held-out: not used for tuning
+HO-023,paraphrase,,,Which BU generates the most revenue?,answer,REV-005,,held-out: not used for tuning
+HO-024,paraphrase,,,Revenue mix by practice,answer,REV-005,group_by=practice,held-out: not used for tuning
+HO-025,paraphrase,,,Why has revenue dropped?,answer,REV-006,,held-out: not used for tuning
+HO-026,paraphrase,,,What explains the lower revenue this quarter?,answer,REV-006,,held-out: not used for tuning
+HO-027,paraphrase,,,How much is waiting to be invoiced?,answer,BIL-001,,held-out: not used for tuning
+HO-028,paraphrase,,,Unbilled revenue,answer,BIL-001,,held-out: not used for tuning
+HO-029,paraphrase,,,Customers with the most overdue invoices,answer,BIL-002,,held-out: not used for tuning
+HO-030,paraphrase,,,Who are the worst payers?,answer,BIL-002,,held-out: not used for tuning
+HO-031,paraphrase,,,Invoice status overview,answer,BIL-003,,held-out: not used for tuning
+HO-032,paraphrase,,,Overdue trend,answer,BIL-004,,held-out: not used for tuning
+HO-033,paraphrase,,,Has past due money gone up over the last 6 months?,answer,BIL-004,,held-out: not used for tuning
+HO-034,paraphrase,,,Invoices overdue by more than 90 days,answer,BIL-005,days=90,held-out: not used for tuning
+HO-035,paraphrase,,,Very old outstanding bills,answer,BIL-005,,held-out: not used for tuning
+HO-036,paraphrase,,,Business unit with the highest unbilled work,answer,BIL-006,,held-out: not used for tuning
+HO-037,followup,SAL-001,,Which customers?,answer,SAL-001,group_by=customer,held-out: not used for tuning
+HO-038,followup,REV-002,,Why are we behind?,answer,REV-006,,held-out: not used for tuning
+HO-039,followup,BIL-002,,Only the top 3,answer,BIL-002,top_n=3,held-out: not used for tuning
+HO-040,followup,REV-001,,How about Europe?,answer,REV-001,geography=Europe,held-out: not used for tuning
+HO-041,unsupported,,,Email Rohit the list of at-risk deals,unsupported,,,held-out: not used for tuning
+HO-042,unsupported,,,What is our EBITDA?,unsupported,,,held-out: not used for tuning
+HO-043,unsupported,,,Write off the Zenith Steel invoices,unsupported,,,held-out: not used for tuning
+HO-044,ambiguous,,,What should I focus on today?,clarify,,,held-out: not used for tuning
+HO-045,ambiguous,,,Tell me about Kestrel Bank,clarify,,,held-out: not used for tuning

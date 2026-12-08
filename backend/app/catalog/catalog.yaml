@@ -1,0 +1,505 @@
+# =============================================================================
+# Flight Deck – Business Question Catalog (configuration)
+#
+# Adding a question that reuses an existing query handler needs NO code change:
+# add an entry below with its handler, paraphrases and classifier signals.
+#
+# Classifier signals refer to the `concepts` section (regular expressions).
+#   domain_any : at least one of these concepts must appear for a rule match
+#   default    : base score for the "plain lookup" question of a domain
+#   intent     : concept -> weight; adds evidence for this specific question
+#   negative   : concepts that point AWAY from this question
+# =============================================================================
+
+concepts:
+  pipeline: '\b(pipeline|pipe|funnel|opportunit(y|ies)|deals?|prospects?|sales pipeline)\b'
+  forecast: '\b(forecast\w*|commit(ted|ment|s)?|landing|confident of closing|expect\w* to close|(will|going to) close this quarter|closing this quarter|land this quarter)\b'
+  slip: '\b(slip\w*|at[- ]risk|risky|risk\w*|delay\w*|late|later than|push(ed|ing)?|stall\w*|stuck|won.?t close|might not close|in danger|overdue close|close later|shaky|gone quiet|quiet|no (movement|progress)|dormant|gone cold|behind schedule|worried about|concern\w*|lose|losing|lost|might lose|could lose|underselling|undersell|undersold|underperforming deals?|weak deals?|in trouble|(not|never) moved|(has|have) not moved|no (recent )?activity|not progressing|inactive)\b'
+  top_n: '\b(top\s*\d+|top (ten|five|twenty|three)|ten (biggest|largest)|biggest|largest|highest[- ]value|high[- ]value|big[- ]ticket|largest)\b'
+  compare: '\b(compare\w*|comparison|vs\.?|versus|against|relative to|up or down|change from|change in|than last|difference|how does .* compare|growth|grow(n|th)?|grew|bigger or smaller|higher or lower|quarter[- ]on[- ]quarter|q-?o-?q|sequential\w*)\b'
+  prev_q: '\b(previous|last|prior|past|preceding) quarter\b|\bq-?o-?q\b|quarter[- ]on[- ]quarter|sequential\w*|\bsince (the end of )?(last|previous) quarter'
+  trend: '\b(trend\w*|month[- ]by[- ]month|monthly|month on month|plot|chart|graph|history|historical|trajectory|evolv\w*|over time|each month|every month|(last|past|previous) (six|6|twelve|12|three|3|nine|9) months|(last|past) (year|12 months)|changed over|movement|improv\w*|getting (better|worse)|worsen\w*|deteriorat\w*|moved over|over the (year|last year|past year)|through the year|going up or down|going (up|down))\b'
+  revenue: '\b(revenue\w*|top[- ]?line|turnover|income|earn\w*|recogni[sz]\w*|sales figures?|topline|money (we )?(have )?(made|earned|brought in)|made this (quarter|year)|sales this quarter|where do we stand)\b'
+  target: '\b(hit(ting)?|targets?|goals?|budget\w*|plan|quota|below|missing|miss(ed|ing)?|behind(?! (the|schedule))|short(fall)?|under[- ]?perform\w*|achiev\w*|attainment|on track|off track)\b'
+  contribution: '\b(contribut\w*|share|rank\w*|mix|split|bring(s|ing)? in|generat\w*)\b'
+  superlative: '\b(most|highest|largest|biggest|top|maximum|leading|worst|max|rank\w*)\b'
+  why: '\b(why|drove|driv(er|ers|ing|en)|reasons?|caus\w*|explain\w*|what happened|root cause|account for the|due to)\b'
+  decline: '\b(declin\w*|drop\w*|fall\w*|fell|down|decreas\w*|lower|dip\w*|shrink\w*|reduc\w*|slow\w*)\b'
+  pending_billing: '\b(pending bill\w*|pending billing|unbilled|un-billed|yet to (be )?bill\w*|waiting to be billed|waiting for billing|not (yet )?(been )?(invoiced|billed)|to be invoiced|to be billed|still to bill|bill(ing)? (is )?pending|billing backlog|pending invoicing|invoicing (is )?pending|yet to (be )?invoic\w*|awaiting (invoice|billing)|billing (is )?stuck|stuck billing|billing (is )?held up)\b'
+  billing: '\b(bill\w*|invoic\w*)\b'
+  overdue: '\b(overdue|past[- ]due|owe\w*|outstanding|receivables?|collections?|unpaid|late pay\w*|dues|ar|debtors?|not paid|(has|have) not paid|(worst|slow|late|bad) payers?|pay(s|ing)? late|defaulters?|defaulting|defaulted|owed|delay\w* (in )?pay\w*|pay\w* delay\w*|late payments?|stuck with (customers|clients)|money (is )?stuck)\b'
+  status: '\b(status\w*|by state|paid vs|paid versus|paid and unpaid|stage of invoices|paid\b.*\bunpaid|paid or unpaid)\b'
+  aged: '\b(\d+\s*\+?\s*days?|ninety|sixty|aged|ageing|aging|old(est)?|long[- ]pending|for (a )?long|three months|(two|three|four|six|\d+)\s*months? (old|overdue|pending|unpaid)|(more|longer|over) than (two|three|four|six|\d+)\s*months?)\b'
+  bu_strength: '\b((sort|rank|order|arrange)\w*\b.{0,40}\bperform\w*|by (their )?performance|performance (ranking|wise|from)|perform\w* (from )?(most|best|highest)|(best|top) performers?|carry\w*|contribut\w*|brings? in the most|bringing in the most|strongest|star performers?|doing (the )?best|best[- ]performing|performing (the )?best|growing (the )?fastest|fastest[- ]growing)\b'
+  bu_weak: '\b(dragging|drag(s|ged)? (us|down)|lagging|laggards?|weakest|worst[- ]performing|performing (the )?worst|underperform\w*|struggling|falling behind|slowest)\b'
+  customer: '\b(customers?|clients?|accounts?|who owes|which companies)\b'
+  bu: '\b(business units?|bus?|divisions?|verticals?|segments?|units?)\b'
+
+questions:
+  # ------------------------------------------------------------------ SALES
+  - id: SAL-001
+    domain: Sales
+    intent: Lookup
+    title: Sales pipeline
+    canonical: What is our current sales pipeline?
+    plain_label: How big is our sales pipeline?
+    handler: sales_pipeline
+    metric: Total value of open sales opportunities (stages Qualification to Contracting). Weighted pipeline = value × win probability.
+    source: crm
+    default_group_by: bu
+    drilldown_dims: [bu, customer, stage, geography, practice, owner]
+    related: {compare: SAL-005, trend: SAL-006, explain: SAL-003, rank: SAL-004}
+    dashboard: sales/pipeline
+    follow_ups:
+      - {label: "By sales stage", group_by: stage}
+      - {label: "By customer", group_by: customer}
+      - {label: "Compare with last quarter", question: SAL-005}
+      - {label: "Which deals may slip?", question: SAL-003}
+      - {label: "Top 10 deals", question: SAL-004}
+    paraphrases:
+      - How is the pipeline looking?
+      - What does our pipeline look like?
+      - Show me the active sales pipeline.
+      - How much pipeline do we have?
+      - What does our pipeline look like right now?
+      - Total value of open opportunities
+      - What is the size of the funnel?
+      - Pipeline by business unit
+    signals: {domain_any: [pipeline], default: 0.55, intent: {}, negative: [forecast, slip, top_n, superlative, compare, trend, revenue]}
+
+  - id: SAL-002
+    domain: Sales
+    intent: Lookup
+    title: Committed forecast
+    canonical: What is our committed forecast for this quarter?
+    plain_label: What have we committed for this quarter?
+    handler: committed_forecast
+    metric: Open opportunities in forecast category 'Committed' with expected close date in the current quarter, plus deals already won this quarter.
+    source: crm
+    default_group_by: bu
+    drilldown_dims: [bu, customer, owner, stage]
+    related: {compare: SAL-005, explain: SAL-003}
+    dashboard: sales/forecast
+    follow_ups:
+      - {label: "By customer", group_by: customer}
+      - {label: "By sales owner", group_by: owner}
+      - {label: "Which deals may slip?", question: SAL-003}
+      - {label: "Are we on track for revenue target?", question: REV-002}
+    paraphrases:
+      - What is the committed number for this quarter?
+      - How much is in commit?
+      - What's our commit for the quarter?
+      - Which deals are committed to close this quarter?
+      - Show the quarter forecast
+    signals: {domain_any: [forecast, pipeline], intent: {forecast: 0.55}, negative: [slip, top_n, trend]}
+
+  - id: SAL-003
+    domain: Sales
+    intent: Exception
+    title: Deals at risk of slipping
+    canonical: Which deals are likely to slip?
+    plain_label: Which deals might slip?
+    handler: at_risk_deals
+    metric: "Open deals with at least one approved risk indicator: close date already passed, no stage movement for 45+ days, close date pushed 2+ times, or closing within 30 days while still in an early stage."
+    source: crm
+    default_group_by: null
+    drilldown_dims: [bu, owner, customer]
+    related: {compare: SAL-005}
+    dashboard: sales/deal-risk
+    follow_ups:
+      - {label: "By business unit", group_by: bu}
+      - {label: "By sales owner", group_by: owner}
+      - {label: "Committed forecast", question: SAL-002}
+    paraphrases:
+      - Which deals might close later than planned?
+      - Show me the risky opportunities
+      - Which opportunities are at risk?
+      - What deals are stuck?
+      - Which deals have been delayed?
+      - Are any big deals in danger?
+    signals: {domain_any: [pipeline, slip], intent: {slip: 0.60}, negative: [revenue, billing, overdue]}
+
+  - id: SAL-004
+    domain: Sales
+    intent: Ranking
+    title: Top deals by value
+    canonical: What are the top 10 deals by value?
+    plain_label: Our 10 biggest open deals
+    handler: top_deals
+    metric: Open opportunities ranked by total deal value (unweighted).
+    source: crm
+    default_group_by: null
+    drilldown_dims: [bu, customer]
+    related: {explain: SAL-003}
+    dashboard: sales/top-deals
+    follow_ups:
+      - {label: "Show top 20", top_n: 20}
+      - {label: "Which of these may slip?", question: SAL-003}
+      - {label: "Pipeline by business unit", question: SAL-001}
+    paraphrases:
+      - Give me the ten biggest opportunities.
+      - Show the top 10 deals by value
+      - What are our largest deals?
+      - List the biggest opportunities in the pipeline
+      - Top 5 deals
+    signals: {domain_any: [pipeline], intent: {top_n: 0.60, superlative: 0.15}, negative: [slip, revenue, billing, overdue, compare, trend]}
+
+  - id: SAL-005
+    domain: Sales
+    intent: Comparison
+    title: Pipeline vs last quarter
+    canonical: How does our sales pipeline compare with the previous quarter?
+    plain_label: Is our pipeline bigger than last quarter?
+    handler: pipeline_compare
+    metric: Current open pipeline vs open pipeline at the previous quarter-end snapshot; absolute and % change.
+    source: pipeline_snapshots
+    default_group_by: bu
+    drilldown_dims: [bu, geography, practice, stage]
+    related: {trend: SAL-006}
+    dashboard: sales/pipeline
+    follow_ups:
+      - {label: "By sales stage", group_by: stage}
+      - {label: "By geography", group_by: geography}
+      - {label: "6-month trend", question: SAL-006}
+    paraphrases:
+      - Compare pipeline with last quarter.
+      - Is the pipeline up or down versus last quarter?
+      - Pipeline this quarter vs previous quarter
+      - How has the pipeline changed since last quarter?
+    signals: {domain_any: [pipeline], intent: {compare: 0.40, prev_q: 0.30}, negative: [trend, revenue, top_n]}
+
+  - id: SAL-006
+    domain: Sales
+    intent: Trend
+    title: Pipeline trend
+    canonical: How has the sales pipeline changed over the last six months?
+    plain_label: Pipeline trend over 6 months
+    handler: pipeline_trend
+    metric: Open pipeline value at each month-end snapshot, plus today's live value.
+    source: pipeline_snapshots
+    default_group_by: null
+    drilldown_dims: [bu, geography, stage]
+    related: {compare: SAL-005}
+    dashboard: sales/pipeline-trend
+    follow_ups:
+      - {label: "Split by business unit", group_by: bu}
+      - {label: "Compare with last quarter", question: SAL-005}
+    paraphrases:
+      - Plot pipeline for the past six months.
+      - Show the pipeline trend
+      - Pipeline month by month
+      - How has pipeline moved over time?
+    signals: {domain_any: [pipeline], intent: {trend: 0.60}, negative: [revenue, billing, overdue]}
+
+  # ---------------------------------------------------------------- REVENUE
+  - id: REV-001
+    domain: Revenue
+    intent: Lookup
+    title: Revenue this quarter
+    canonical: What is our total revenue this quarter?
+    plain_label: How much revenue have we made this quarter?
+    handler: total_revenue
+    metric: Recognized revenue in the selected period (Finance ledger). Run-rate projection = revenue so far ÷ months elapsed × 3.
+    source: revenue_ledger
+    default_group_by: bu
+    drilldown_dims: [bu, customer, practice, geography]
+    related: {compare: REV-003, trend: REV-004, explain: REV-006, target: REV-002, rank: REV-005}
+    dashboard: revenue/overview
+    follow_ups:
+      - {label: "Are we on target?", question: REV-002}
+      - {label: "Compare with last quarter", question: REV-003}
+      - {label: "By customer", group_by: customer}
+      - {label: "12-month trend", question: REV-004}
+    paraphrases:
+      - How much revenue have we recognized this quarter?
+      - What is revenue so far this quarter?
+      - Where do we stand this quarter?
+      - How much revenue did we make this quarter?
+      - Show me revenue
+      - Total revenue for the quarter
+      - What's our topline this quarter?
+      - Revenue by business unit
+    signals: {domain_any: [revenue], default: 0.55, intent: {}, negative: [target, compare, trend, why, contribution, superlative, top_n, decline, pending_billing, overdue]}
+
+  - id: REV-002
+    domain: Revenue
+    intent: Variance
+    title: Revenue vs target
+    canonical: Which business units are below their revenue targets?
+    plain_label: Which business units are behind target?
+    handler: revenue_vs_target
+    metric: Achievement % = actual recognized revenue ÷ approved quarterly target × 100. For the running quarter, the run-rate projection is compared with the full target.
+    source: targets
+    default_group_by: bu
+    drilldown_dims: [bu]
+    related: {explain: REV-006, compare: REV-003}
+    dashboard: revenue/targets
+    follow_ups:
+      - {label: "Why are we behind?", question: REV-006}
+      - {label: "Compare with last quarter", question: REV-003}
+      - {label: "Last quarter's result", period: previous_quarter}
+    paraphrases:
+      - Which BUs are missing their revenue goals?
+      - Are we on track to hit the revenue target?
+      - Revenue versus target by business unit
+      - Which BU is dragging?
+      - Which business units are underperforming?
+      - Who is behind plan?
+      - Which units are under-performing against budget?
+    signals: {domain_any: [revenue, target, bu_weak], intent: {target: 0.60, bu_weak: 0.60, bu: 0.05}, negative: [trend, pipeline, billing, slip, pending_billing]}
+
+  - id: REV-003
+    domain: Revenue
+    intent: Comparison
+    title: Revenue vs last quarter
+    canonical: How does revenue compare with the previous quarter?
+    plain_label: Is revenue up or down from last quarter?
+    handler: revenue_compare
+    metric: Recognized revenue in the period vs the previous quarter. For a running quarter, months are compared like-for-like (e.g. Oct–Nov vs Jul–Aug).
+    source: revenue_ledger
+    default_group_by: bu
+    drilldown_dims: [bu, customer, practice, geography]
+    related: {explain: REV-006, trend: REV-004}
+    dashboard: revenue/overview
+    follow_ups:
+      - {label: "Why did it change?", question: REV-006}
+      - {label: "By customer", group_by: customer}
+      - {label: "By geography", group_by: geography}
+    paraphrases:
+      - Is revenue up or down versus last quarter?
+      - Compare this quarter's revenue with last quarter
+      - Revenue quarter on quarter
+      - How much has revenue changed since the previous quarter?
+      - Compare India and US revenue for the previous quarter.
+    signals: {domain_any: [revenue], intent: {compare: 0.40, prev_q: 0.30}, negative: [why, trend, target, pending_billing]}
+
+  - id: REV-004
+    domain: Revenue
+    intent: Trend
+    title: Monthly revenue trend
+    canonical: What is our monthly revenue trend over the last 12 months?
+    plain_label: Revenue trend for the last 12 months
+    handler: revenue_trend
+    metric: Recognized revenue per month for the last 12 months.
+    source: revenue_ledger
+    default_group_by: null
+    drilldown_dims: [bu, geography]
+    related: {compare: REV-003, explain: REV-006}
+    dashboard: revenue/trend
+    follow_ups:
+      - {label: "Split by business unit", group_by: bu}
+      - {label: "Split by geography", group_by: geography}
+      - {label: "Compare with last quarter", question: REV-003}
+    paraphrases:
+      - Show monthly revenue for the last year.
+      - Revenue trend
+      - How has revenue moved month by month?
+      - Plot revenue over the past 12 months
+    signals: {domain_any: [revenue], intent: {trend: 0.60}, negative: [target, why, pipeline]}
+
+  - id: REV-005
+    domain: Revenue
+    intent: Ranking
+    title: Revenue contribution
+    canonical: Which business units contribute the most to revenue?
+    plain_label: Where does our revenue come from?
+    handler: revenue_contribution
+    metric: Revenue by group and share of total = group revenue ÷ company revenue × 100, for the selected period.
+    source: revenue_ledger
+    default_group_by: bu
+    drilldown_dims: [bu, customer, practice, geography]
+    related: {compare: REV-003, trend: REV-004}
+    dashboard: revenue/mix
+    follow_ups:
+      - {label: "Top customers", group_by: customer}
+      - {label: "By practice", group_by: practice}
+      - {label: "By geography", group_by: geography}
+    paraphrases:
+      - Rank business units by revenue contribution.
+      - Which BU brings in the most revenue?
+      - Who are our biggest revenue customers?
+      - Which business unit is carrying us?
+      - Which BU is doing the best?
+      - Revenue share by business unit
+      - Where does most of our revenue come from?
+    signals: {domain_any: [revenue, bu_strength], intent: {contribution: 0.45, bu_strength: 0.45, superlative: 0.30, top_n: 0.20}, negative: [target, why, trend, decline, bu_weak]}
+
+  - id: REV-006
+    domain: Revenue
+    intent: Explanation
+    title: Why revenue changed
+    canonical: Why has revenue declined compared with the previous quarter?
+    plain_label: Why did revenue drop?
+    handler: revenue_change_drivers
+    metric: Like-for-like change vs previous quarter, broken down by business unit, customer and practice to find the largest measured contributors. Causes are labelled as hypotheses unless the data shows them.
+    source: revenue_ledger
+    default_group_by: customer
+    drilldown_dims: [bu, customer, practice]
+    needs_ai: true
+    related: {compare: REV-003, trend: REV-004}
+    dashboard: revenue/variance
+    follow_ups:
+      - {label: "Revenue vs target", question: REV-002}
+      - {label: "12-month trend", question: REV-004}
+    paraphrases:
+      - What drove the revenue drop?
+      - Why is revenue down?
+      - Explain the fall in revenue
+      - What caused revenue to decline this quarter?
+      - Why is revenue lower than last quarter?
+    signals: {domain_any: [revenue], intent: {why: 0.50, decline: 0.25}, negative: [pipeline, billing]}
+
+  # ---------------------------------------------------------------- BILLING
+  - id: BIL-001
+    domain: Billing
+    intent: Lookup
+    title: Pending billing
+    canonical: How much billing is pending?
+    plain_label: How much work is still waiting to be billed?
+    handler: pending_billing
+    metric: Delivered, billable work that has not yet been invoiced (unbilled), with the reason it is held.
+    source: billing
+    default_group_by: bu
+    drilldown_dims: [bu, customer, blocker, practice]
+    related: {rank: BIL-006, explain: BIL-001}
+    dashboard: billing/unbilled
+    follow_ups:
+      - {label: "Which business unit has the most?", group_by: bu}
+      - {label: "Why is it held up?", group_by: blocker}
+      - {label: "By customer", group_by: customer}
+      - {label: "Why is it so high?", explain: true}
+    paraphrases:
+      - What's still waiting to be billed?
+      - What is our pending billing amount?
+      - How much is unbilled?
+      - Pending billing this quarter
+      - How much work has not been invoiced yet?
+    signals: {domain_any: [pending_billing], default: 0.55, intent: {}, negative: [aged, overdue, trend, bu, customer, superlative]}
+
+  - id: BIL-002
+    domain: Billing
+    intent: Ranking
+    title: Customers with most overdue
+    canonical: Which customers have the highest overdue billing?
+    plain_label: Which customers owe us the most overdue money?
+    handler: overdue_by_customer
+    metric: Outstanding invoice balance (after payments) where the due date has passed, grouped by customer.
+    source: billing
+    default_group_by: customer
+    drilldown_dims: [customer, bu, geography]
+    related: {trend: BIL-004, explain: BIL-005}
+    dashboard: billing/receivables
+    follow_ups:
+      - {label: "Invoices over 90 days", question: BIL-005}
+      - {label: "Overdue by business unit", group_by: bu}
+      - {label: "6-month overdue trend", question: BIL-004}
+    paraphrases:
+      - Which customers owe us the most past-due money?
+      - Top overdue customers
+      - Who has the most outstanding overdue invoices?
+      - How much overdue billing do we have?
+      - Which clients are not paying on time?
+      - How much is overdue?
+      - Overdue bills
+      - How much money is overdue this quarter?
+      - Who has not paid us?
+    signals: {domain_any: [overdue], default: 0.40, intent: {customer: 0.35, superlative: 0.25}, negative: [trend, aged, pending_billing, status, pipeline]}
+
+  - id: BIL-003
+    domain: Billing
+    intent: Lookup
+    title: Billing status breakdown
+    canonical: What is the billing status breakdown?
+    plain_label: Invoices by status (paid, due, overdue)
+    handler: billing_status
+    metric: Invoices raised this financial year by status. 'Overdue' = outstanding balance past due date; 'Not yet due' = sent and within payment terms.
+    source: billing
+    default_group_by: status
+    drilldown_dims: [bu, customer]
+    related: {explain: BIL-002}
+    dashboard: billing/status
+    follow_ups:
+      - {label: "Overdue customers", question: BIL-002}
+      - {label: "Invoices over 90 days", question: BIL-005}
+    paraphrases:
+      - Break down invoices by status.
+      - How many invoices are paid versus unpaid?
+      - Show billing by status
+      - What is the status of our invoices?
+      - How many invoices are overdue?
+      - How is billing looking?
+      - How much have we billed this quarter?
+      - How much have we invoiced this year?
+      - Total invoiced this quarter
+    signals: {domain_any: [billing, overdue], default: 0.12, intent: {status: 0.60}, negative: [trend, aged]}
+
+  - id: BIL-004
+    domain: Billing
+    intent: Trend
+    title: Overdue trend
+    canonical: How has overdue billing changed over the last six months?
+    plain_label: Overdue money over the last 6 months
+    handler: overdue_trend
+    metric: Overdue outstanding balance as of each month-end, reconstructed from invoice and payment dates.
+    source: billing
+    default_group_by: null
+    drilldown_dims: [bu, customer]
+    related: {explain: BIL-002}
+    dashboard: billing/receivables-trend
+    follow_ups:
+      - {label: "Split by business unit", group_by: bu}
+      - {label: "Which customers owe the most?", question: BIL-002}
+    paraphrases:
+      - Show overdue receivables trend for six months.
+      - Is overdue getting better or worse?
+      - Overdue billing month by month
+      - How has past due money moved over time?
+    signals: {domain_any: [overdue], intent: {trend: 0.60}, negative: [pipeline, revenue]}
+
+  - id: BIL-005
+    domain: Billing
+    intent: Exception
+    title: Invoices overdue 90+ days
+    canonical: Which invoices have been pending for more than 90 days?
+    plain_label: Invoices unpaid for over 90 days
+    handler: long_pending_invoices
+    metric: Invoices with an outstanding balance more than N days (default 90) past their due date.
+    source: billing
+    default_group_by: null
+    drilldown_dims: [customer, bu]
+    related: {trend: BIL-004}
+    dashboard: billing/ageing
+    follow_ups:
+      - {label: "Group by customer", group_by: customer}
+      - {label: "Over 60 days instead", days: 60}
+      - {label: "Overdue trend", question: BIL-004}
+    paraphrases:
+      - List invoices more than 90 days overdue.
+      - Which invoices are older than 90 days?
+      - Show very old unpaid invoices
+      - Invoices outstanding for over three months
+    signals: {domain_any: [billing, overdue, pending_billing], intent: {aged: 0.65}, negative: [trend, status]}
+
+  - id: BIL-006
+    domain: Billing
+    intent: Ranking
+    title: Pending billing by business unit
+    canonical: Which business units have the highest pending billing?
+    plain_label: Which business unit has the most unbilled work?
+    handler: pending_billing_by_bu
+    metric: Unbilled delivered work aggregated by business unit, ranked highest first.
+    source: billing
+    default_group_by: bu
+    drilldown_dims: [customer, blocker]
+    related: {explain: BIL-001}
+    dashboard: billing/unbilled
+    follow_ups:
+      - {label: "Why is it held up?", group_by: blocker}
+      - {label: "By customer", group_by: customer}
+      - {label: "Why is it so high?", explain: true}
+    paraphrases:
+      - Which business unit has the most pending billing?
+      - Pending billing by BU
+      - Rank business units by unbilled amount
+      - Which division has the largest billing backlog?
+    signals: {domain_any: [pending_billing], intent: {bu: 0.35, superlative: 0.25}, negative: [aged, overdue, customer]}
